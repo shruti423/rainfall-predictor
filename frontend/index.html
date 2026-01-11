@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainfall Predictor | AI-Powered Forecasting</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main container with centered card -->
+    <main class="container">
+        <!-- Weather prediction card -->
+        <div class="card">
+            <!-- Header section -->
+            <header class="card-header">
+                <!-- Added theme toggle button in header -->
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+                <div class="icon-wrapper">
+                    <svg class="weather-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/>
+                        <path d="M8 19v2M8 13v2M16 19v2M16 13v2M12 21v2M12 15v2"/>
+                    </svg>
+                </div>
+                <h1 class="title">Rainfall Predictor</h1>
+                <p class="subtitle">Enter atmospheric conditions to forecast tomorrow's rainfall</p>
+            </header>
+
+            <!-- Form section -->
+            <form id="prediction-form" class="form">
+                <!-- Location dropdown -->
+                <div class="form-group full-width">
+                    <label for="location" class="label">Location</label>
+                    <select id="location" class="select" required>
+                        <option value="">Select location</option>
+                        <option value="Adelaide">Adelaide</option>
+                        <option value="Albany">Albany</option>
+                        <option value="Albury">Albury</option>
+                        <option value="AliceSprings">Alice Springs</option>
+                        <option value="BadgerysCreek">Badgerys Creek</option>
+                        <option value="Ballarat">Ballarat</option>
+                        <option value="Bendigo">Bendigo</option>
+                        <option value="Brisbane">Brisbane</option>
+                        <option value="Cairns">Cairns</option>
+                        <option value="Canberra">Canberra</option>
+                        <option value="Cobar">Cobar</option>
+                        <option value="CoffsHarbour">Coffs Harbour</option>
+                        <option value="Darwin">Darwin</option>
+                        <option value="GoldCoast">Gold Coast</option>
+                        <option value="Hobart">Hobart</option>
+                        <option value="Katherine">Katherine</option>
+                        <option value="Launceston">Launceston</option>
+                        <option value="Melbourne">Melbourne</option>
+                        <option value="Mildura">Mildura</option>
+                        <option value="Moree">Moree</option>
+                        <option value="MountGambier">Mount Gambier</option>
+                        <option value="MountGinini">Mount Ginini</option>
+                        <option value="Newcastle">Newcastle</option>
+                        <option value="NorahHead">Norah Head</option>
+                        <option value="Nuriootpa">Nuriootpa</option>
+                        <option value="PearceRAAF">Pearce RAAF</option>
+                        <option value="Penrith">Penrith</option>
+                        <option value="Perth">Perth</option>
+                        <option value="Sale">Sale</option>
+                        <option value="SalmonGums">Salmon Gums</option>
+                        <option value="Sydney">Sydney</option>
+                        <option value="SydneyAirport">Sydney Airport</option>
+                        <option value="Townsville">Townsville</option>
+                        <option value="Tuggeranong">Tuggeranong</option>
+                        <option value="Uluru">Uluru</option>
+                        <option value="WaggaWagga">Wagga Wagga</option>
+                        <option value="Walpole">Walpole</option>
+                        <option value="Watsonia">Watsonia</option>
+                        <option value="Williamtown">Williamtown</option>
+                        <option value="Wollongong">Wollongong</option>
+                        <option value="Woomera">Woomera</option>
+
+                    </select>
+                </div>
+
+                <!-- Temperature section -->
+                <div class="section-title">
+                    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+                    </svg>
+                    <span>Temperature</span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="min-temp" class="label">Min Temperature (°C)</label>
+                        <input type="number" id="min-temp" class="input" placeholder="e.g., 12" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="max-temp" class="label">Max Temperature (°C)</label>
+                        <input type="number" id="max-temp" class="input" placeholder="e.g., 28" step="0.1" required>
+                    </div>
+                </div>
+
+                <!-- Rainfall section -->
+                <div class="section-title">
+                    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/>
+                        <path d="M8 19v2M8 13v2M16 19v2M16 13v2M12 21v2M12 15v2"/>
+                    </svg>
+                    <span>Precipitation</span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="rainfall" class="label">Rainfall (mm)</label>
+                        <input type="number" id="rainfall" class="input" placeholder="e.g., 5.2" step="0.1" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="label">Rain Today</label>
+                        <div class="toggle-group">
+                            <button type="button" class="toggle-btn active" data-value="no" id="rain-no">No</button>
+                            <button type="button" class="toggle-btn" data-value="yes" id="rain-yes">Yes</button>
+                        </div>
+                        <input type="hidden" id="rain-today" value="no">
+                    </div>
+                </div>
+
+                <!-- Sunshine section -->
+                <div class="section-title">
+                <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/>
+                    <path d="M12 1v2M12 21v2"/>
+                </svg>
+                <span>Sunshine</span>
+                </div>
+
+                <div class="form-group full-width">
+                <label for="sunshine" class="label">Sunshine (hours)</label>
+                <input
+                    type="number"
+                    id="sunshine"
+                    class="input"
+                    placeholder="e.g., 2.5"
+                    step="0.1"
+                    min="0"
+                    max="14"
+                    required
+                >
+                </div>
+
+                <!-- Cloud section -->
+                <div class="section-title">
+                <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/>
+                </svg>
+                <span>Cloud Cover</span>
+                </div>
+
+                <div class="form-row">
+                <div class="form-group">
+                    <label for="cloud-9am" class="label">Cloud at 9 AM (0–9)</label>
+                    <input
+                        type="number"
+                        id="cloud-9am"
+                        class="input"
+                        min="0"
+                        max="9"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="cloud-3pm" class="label">Cloud at 3 PM (0–9)</label>
+                    <input
+                        type="number"
+                        id="cloud-3pm"
+                        class="input"
+                        min="0"
+                        max="9"
+                        step="1"
+                        required
+                    >
+                </div>
+                </div>
+
+                <!-- Humidity section -->
+                <div class="section-title">
+                    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                    </svg>
+                    <span>Humidity</span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="humidity-9am" class="label">
+                            Humidity at 9 AM: <span id="humidity-9am-value" class="slider-value">50%</span>
+                        </label>
+                        <input type="range" id="humidity-9am" class="slider" min="0" max="100" value="50">
+                    </div>
+                    <div class="form-group">
+                        <label for="humidity-3pm" class="label">
+                            Humidity at 3 PM: <span id="humidity-3pm-value" class="slider-value">50%</span>
+                        </label>
+                        <input type="range" id="humidity-3pm" class="slider" min="0" max="100" value="50">
+                    </div>
+                </div>
+
+                <!-- Pressure section -->
+                <div class="section-title">
+                    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                    <span>Atmospheric Pressure</span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="pressure-9am" class="label">Pressure at 9 AM (hPa)</label>
+                        <input type="number" id="pressure-9am" class="input" placeholder="e.g., 1015" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pressure-3pm" class="label">Pressure at 3 PM (hPa)</label>
+                        <input type="number" id="pressure-3pm" class="input" placeholder="e.g., 1012" step="0.1" required>
+                    </div>
+                </div>
+
+                <!-- Wind section -->
+                <div class="section-title">
+                    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
+                    </svg>
+                    <span>Wind</span>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="wind-gust" class="label">Wind Gust Speed (km/h)</label>
+                    <input type="number" id="wind-gust" class="input" placeholder="e.g., 45" step="0.1" min="0" required>
+                </div>
+
+                <!-- Submit button -->
+                <button type="submit" class="predict-btn" id="predict-btn">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <span>Predict Rainfall</span>
+                </button>
+            </form>
+
+            <!-- Result section (initially hidden) -->
+            <div id="result" class="result hidden">
+                <div class="result-content">
+                    <div id="result-icon" class="result-icon"></div>
+                    <h2 id="result-title" class="result-title"></h2>
+                    <p id="result-text" class="result-text"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built for demonstration purposes </p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
